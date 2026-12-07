@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = "Kovocer: výroba kovaných plotov, brán a zábradlí z kovu a antikoru | Prečín",
-  description = "Kovocer, Prečín: výroba kovaných plotov, brán, zábradlí, prístreškov, mreží a schodísk z kovu aj antikoru. Žiarové pozinkovanie, montáž elektrických pohonov brán NICE, KEY, bezplatné zameranie a cenová ponuka.",
+  description = "Kovocer, Kovovýroba Prečín: výroba kovaných plotov, brán, zábradlí, prístreškov, mreží a schodísk z kovu aj antikoru. Žiarové pozinkovanie, montáž elektrických pohonov brán NICE, KEY, bezplatné zameranie a cenová ponuka.",
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://www.kovocer.eu";
@@ -34,6 +34,12 @@ const structuredData = {
     addressLocality: "Prečín",
     addressCountry: "SK",
   },
+  areaServed: [
+    { "@type": "City", name: "Prečín" },
+    { "@type": "City", name: "Považská Bystrica" },
+    { "@type": "AdministrativeArea", name: "Trenčiansky kraj" },
+    { "@type": "Country", name: "Slovensko" },
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",

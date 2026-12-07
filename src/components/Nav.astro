@@ -3,9 +3,10 @@ import Emblem from "./Emblem.astro";
 import { site } from "../data/site";
 
 const items = [
-  { label: "O nás", href: "/#o-nas" },
+  { label: "O nás", href: "/about" },
   { label: "Ponuka", href: "/#brany-branky" },
   { label: "Fotogaléria", href: "/#ploty-zabradlia" },
+  { label: "Brány", href: "/gates" }
 ];
 
 const linkClass =
@@ -14,7 +15,7 @@ const linkClass =
 // Položky celoobrazovkového menu sa po otvorení postupne objavia (oneskorenie cez --d).
 const reveal =
   "translate-y-4 opacity-0 transition duration-500 ease-out [transition-delay:var(--d)] group-data-[open]:translate-y-0 group-data-[open]:opacity-100";
-const mobileItems = [...items, { label: "Kontakt", href: "/#kontakt", accent: true }];
+const mobileItems = [...items, { label: "Kontakt", href: "/contact", accent: true }];
 ---
 
 <header>
@@ -33,7 +34,7 @@ const mobileItems = [...items, { label: "Kontakt", href: "/#kontakt", accent: tr
           </ul>
           <a
             class="ml-2 hidden items-center rounded-md px-4 py-2 text-xs uppercase tracking-[0.18em] text-accent ring-1 ring-accent transition-colors hover:bg-accent/10 md:inline-flex"
-            href="/#kontakt">Kontakt</a
+            href="/contact">Kontakt</a
           >
           <button
             type="button"
@@ -108,9 +109,12 @@ const mobileItems = [...items, { label: "Kontakt", href: "/#kontakt", accent: tr
   // Logo vráti na začiatok stránky bez znovunačítania.
   document.querySelectorAll("[data-top]").forEach((a) =>
     a.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      const isHome = location.pathname === "/" || location.pathname === "/index.html";
+      if (isHome) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      }
     }),
   );
 
